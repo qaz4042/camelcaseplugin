@@ -56,12 +56,14 @@ public class CamelCaseEditorActionHandler<T> extends EditorActionHandler {
         // Otherwise, target is set to the case which at last of selected text case type.
         String target;
         {
-            String commonCaseType = null;
             String lastCaseType = null;
             int lastIdx = -1;
             for (Caret caret : editor.getCaretModel().getAllCarets()) {
-                String caseType = CaseType(selectedText(editor, caret));
-                commonCaseType = caseType;
+                String selected = selectedText(editor, caret);
+                if (selected == null || selected.isEmpty()) {
+                    continue;
+                }
+                String caseType = CaseType(selected);
                 int idx = Arrays.asList(conversionList).indexOf(caseType);
                 if (idx > lastIdx) {
                     lastCaseType = caseType;
@@ -69,8 +71,7 @@ public class CamelCaseEditorActionHandler<T> extends EditorActionHandler {
                 }
             }
             if (lastCaseType == null) {
-                assert commonCaseType != null;
-                target = getNext(CaseType(commonCaseType), conversionList);
+                return continueExecution();
             } else {
                 target = getNext(lastCaseType, conversionList);
             }
@@ -91,7 +92,14 @@ public class CamelCaseEditorActionHandler<T> extends EditorActionHandler {
             if (selected != null && !selected.isEmpty()) {
                 String newText = Conversion.transform(selected, target);
 
-                Runnable runnable = () -> document.replaceString(caret.getSelectionStart(), caret.getSelectionEnd(), newText);
+                int start = caret.getSelectionStart();
+                int end = caret.getSelectionEnd();
+                Runnable runnable = () -> {
+                    document.replaceString(start, end, newText);
+                    // Swing search fields collapse their selection when text is replaced.
+                    // Retain the complete result for subsequent conversions, including space case.
+                    caret.setSelection(start, start + newText.length());
+                };
                 ApplicationManager.getApplication().runWriteAction(getRunnableWrapper(project, runnable));
             }
         }
@@ -106,7 +114,7 @@ public class CamelCaseEditorActionHandler<T> extends EditorActionHandler {
             int end = start;
             boolean moveLeft = true;
             boolean moveRight = true;
-            Pattern p = Pattern.compile("[^A-Za-z0-9.\\-]");
+            Pattern p = Pattern.compile("[^A-Za-z0-9_.\\-]");
 
             // move caret left
             while (moveLeft && start > 0) {

@@ -40,7 +40,7 @@ For the original plugin's binary-compatible 3.0.12 hotfix, the repository also
 contains `scripts/build-local.py`. It is kept for rollback and upstream debugging;
 the Marketplace artifact should be built with `./gradlew buildPlugin`.
 
-The independent plugin output is `build/distributions/camelcasefix-1.0.0.zip`.
+The independent plugin output is `build/distributions/camelcasefix-1.0.1.zip`.
 Install it via **Settings → Plugins → ⚙ → Install Plugin from Disk…**, then restart.
 The plugin ID is `io.github.qaz4042.camelcasefix`, so it can be installed beside
 the original CamelCase plugin while both are being compared.

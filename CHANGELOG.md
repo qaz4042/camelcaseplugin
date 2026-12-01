@@ -2,6 +2,11 @@
 
 ## Changelog
 
+### Release 1.0.1 (CamelCaseFix):
+* Fix automatic word selection at underscores in search fields and editors.
+* Preserve the converted selection so repeated shortcuts also cycle through space-separated formats in search fields.
+* Skip empty text and caret positions without a convertible word.
+
 ### Release 3.0.12:
 * Bugfix: use standard config if com.intellij.openapi.project.Project is null
 

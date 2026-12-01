@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>io.github.qaz4042.camelcasefix</id>
     <name>CamelCaseFix</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <vendor url="https://github.com/qaz4042/camelcaseplugin">qaz4042</vendor>
 
     <description><![CDATA[
@@ -16,6 +16,13 @@
       ]]></description>
 
     <change-notes><![CDATA[
+      <p>Release 1.0.1:</p>
+      <ul>
+        <li>Keep the complete converted text selected in search fields so repeated shortcuts cycle through all formats.</li>
+        <li>Include underscores when automatically selecting the word at the caret.</li>
+        <li>Skip empty text and caret positions without a convertible word.</li>
+      </ul>
+
       <p>If you have any comments please let me know.</p>
 
       <p>Release 1.0.0:
